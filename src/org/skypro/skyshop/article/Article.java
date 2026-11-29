@@ -10,7 +10,7 @@ public record Article(String title, String text) implements Searchable {
     }
 
     @Override
-    public String content() {
+    public String getContentType() {
         return "ARTICLE";
     }
 

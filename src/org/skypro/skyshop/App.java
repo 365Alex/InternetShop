@@ -39,6 +39,21 @@ public class App {
         searchEngine.add(one);
         searchEngine.printSearchResult("сыр");
 
+        ProductBasket basketTwo = new ProductBasket(2);
+        try {
+            SimpleProduct productOne = new SimpleProduct("", 50);
+            basketTwo.add(productOne);
+        }catch (IllegalArgumentException e){
+            System.out.println(e);
+        }
+        try {
+            DiscountedProduct productTwo = new DiscountedProduct("мясо курицы", 0, 15);
+            basketTwo.add(productTwo);
+        }catch (IllegalArgumentException e){
+            System.out.println(e);
+        }
+        basketTwo.printBasket();
+
     }
 
 

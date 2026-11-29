@@ -2,10 +2,15 @@ package org.skypro.skyshop.product;
 
 import org.skypro.skyshop.searchable.Searchable;
 
-public abstract class Product implements Searchable {
+import java.io.IOException;
+
+public abstract class Product extends IOException implements Searchable{
     private final String name;
 
     public Product(String name) {
+        if(name == null || name.isBlank()){
+            throw new IllegalArgumentException("имя не может быть null или пустой строкой");
+        }
         this.name = name;
     }
 
@@ -21,7 +26,7 @@ public abstract class Product implements Searchable {
     }
 
     @Override
-    public String content() {
+    public String getContentType() {
         return "PRODUCT";
     }
 

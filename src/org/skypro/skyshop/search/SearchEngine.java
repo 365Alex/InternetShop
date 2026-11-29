@@ -36,6 +36,11 @@ public class SearchEngine {
     }
 
     public void printSearchResult(String name){
-        System.out.println(Arrays.toString(search(name)));
+        Searchable[] results = search(name);
+        for(Searchable item : results){
+            if (item != null){
+                System.out.println(item.searchTerm());
+            }
+        }
     }
 }
