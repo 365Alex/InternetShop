@@ -36,23 +36,28 @@ public class App {
         searchEngine.add(articleTwo);
         searchEngine.add(articleThree);
         searchEngine.printSearchResult("text");
-        searchEngine.add(one);
         searchEngine.printSearchResult("сыр");
 
         ProductBasket basketTwo = new ProductBasket(2);
         try {
-            SimpleProduct productOne = new SimpleProduct("", 50);
+            SimpleProduct productOne = new SimpleProduct("", -20);
             basketTwo.add(productOne);
         }catch (IllegalArgumentException e){
-            System.out.println(e);
+            System.out.println(e.getMessage());
         }
         try {
-            DiscountedProduct productTwo = new DiscountedProduct("мясо курицы", 0, 15);
+            DiscountedProduct productTwo = new DiscountedProduct("мясо курицы", 0, -1);
             basketTwo.add(productTwo);
         }catch (IllegalArgumentException e){
-            System.out.println(e);
+            System.out.println(e.getMessage());
         }
+
+
+        SimpleProduct productFour = new SimpleProduct("wine", 250);
+        basketTwo.add(productFour);
         basketTwo.printBasket();
+        searchEngine.add(productFour);
+        searchEngine.bestResultNotFound("хлеб");
 
     }
 

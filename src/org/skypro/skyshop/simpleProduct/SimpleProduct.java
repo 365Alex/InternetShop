@@ -3,14 +3,14 @@ package org.skypro.skyshop.simpleProduct;
 import org.skypro.skyshop.product.Product;
 
 public class SimpleProduct extends Product {
-    private int price;
+    private final int price;
 
     public SimpleProduct(String name, int price) {
         super(name);
-        if (price > 0) {
-            this.price = price;
+        if (price < 0){
+            throw new IllegalArgumentException("цена должна быть положительной");
         }else {
-            throw new IllegalArgumentException("цена должна быть положительной и больше ноля");
+            this.price = price;
         }
     }
 

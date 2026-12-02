@@ -1,5 +1,4 @@
 package org.skypro.skyshop.discountedProduct;
-
 import org.skypro.skyshop.product.Product;
 
 public class DiscountedProduct extends Product {
@@ -8,16 +7,15 @@ public class DiscountedProduct extends Product {
 
     public DiscountedProduct(String name, int basisPrice, int percent) {
         super(name);
-        if (basisPrice > 0){
+        if (basisPrice < 0){
+            throw new IllegalArgumentException("цена должна быть положительной");
+        }else {
             this.basisPrice = basisPrice;
-        }else {
-            throw new IllegalArgumentException("цена должна быть больше ноля");
         }
-        if (percent > -1 || percent < 101) {
-            this.percent = percent;
-        }else {
+
+        if (percent < 0 || percent > 100) {
             throw new IllegalArgumentException("процент должен быть в диапазоне от 0 до 100");
-        }
+        }else { this.percent = percent;}
     }
 
     @Override
