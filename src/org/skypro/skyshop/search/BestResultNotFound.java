@@ -1,7 +1,7 @@
 package org.skypro.skyshop.search;
 
 public class BestResultNotFound extends Exception {
-    public BestResultNotFound() {
-        super();
+    public BestResultNotFound(String search) {
+        super("Не найден подходящий элемент для поискового запроса: \"" + search + "\"");
     }
 }

@@ -34,6 +34,8 @@ public class ProductBasket {
         }
 
 
+
+
         int specialCount = 0;
         for (int i = 0; i < size; i++) {
             System.out.println(products[i].toString());

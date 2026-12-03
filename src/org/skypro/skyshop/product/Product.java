@@ -9,11 +9,17 @@ public abstract class Product extends IOException implements Searchable{
 
     public Product(String name) {
         if(name == null || name.isBlank()){
-            throw new IllegalArgumentException("Имя не может быть null или содержать пробелы");
+           throw new IllegalArgumentException("Имя не может быть null");
         }else {
             this.name = name;
         }
 
+    }
+
+    private void nameProductVerification(){
+        if(name == null || name.isBlank()){
+            throw new IllegalArgumentException();
+        }
     }
 
     public String getNameProduct() {

@@ -42,37 +42,32 @@ public class SearchEngine {
         }
     }
 
-    private Searchable searchingForTheMostSuitableElement(String search) throws BestResultNotFound{
-        Searchable searchable = null;
-
+    public Searchable searchForTheMostSuitableElement(String search) throws BestResultNotFound{
+        if (search == null || search.isBlank()) {
+            throw new BestResultNotFound(search);
+        }
+        Searchable best = null;
         int maxCount = 0;
-        for (Searchable a : searchables) {
+        for (Searchable s : searchables) {
+            if (s == null) continue;
+            String term = s.searchTerm();
+            if (term == null) continue;
             int count = 0;
             int index = 0;
-            int substringIndex = a.searchTerm().indexOf(search, index);
-            if (a != null) {
-                while (substringIndex != -1) {
-                    count++;
-                    index = substringIndex + search.length();
-                    substringIndex = a.searchTerm().indexOf(search, index);
-                }
+            int indexString=term.indexOf(search,index);
+            while (indexString!=-1){
+                count++;
+                index=indexString+search.length();
+                indexString=term.indexOf(search,index);
             }
-            if (maxCount < count){
+            if (count > maxCount) {
                 maxCount = count;
-                searchable = a;
+                best=s;
             }
         }
-        if (maxCount == 0){
-            throw new BestResultNotFound();
+        if (maxCount==0) {
+            throw new BestResultNotFound(search);
         }
-        return searchable;
-    }
-
-    public void bestResultNotFound(String search){
-        try {
-            searchingForTheMostSuitableElement(search);
-        }catch (BestResultNotFound e){
-            System.out.println("товар с именем: "+ search + " не найден " + e.getMessage());
-        }
+        return best;
     }
 }
